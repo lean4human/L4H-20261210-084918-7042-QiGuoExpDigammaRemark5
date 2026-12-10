@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-084918-7042-QiGuoExpDigammaRemark5",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $Q(x)=\\exp(\\psi(x+1))-x$ for $x>-1$. Qi and Guo conjectured that $Q$ is completely monotone on $(-1,\\infty)$, in the sense that $(-1)^k Q^{(k)}(x)\\ge 0$ for every integer $k\\ge 0$ and every real $x>-1$.",
+          "title": "Complete monotonicity of the exponential digamma defect (Qi–Guo, Remark 5)",
+          "value": "The conjecture asks whether decrease and convexity extend to alternating derivative signs of every order throughout $(-1,\\infty)$."
+        },
+        "zh": {
+          "statement": "对 $x>-1$，令 $Q(x)=\\exp(\\psi(x+1))-x$。戚锋与郭白妮猜想，$Q$ 在 $(-1,\\infty)$ 上完全单调，即对每个非负整数 $k$ 和每个实数 $x>-1$，都有 $(-1)^k Q^{(k)}(x)\\ge 0$。",
+          "title": "Qi–Guo 双伽马函数指数差的完全单调性猜想（注 5）",
+          "value": "该猜想问，在整个 $(-1,\\infty)$ 上，已知的递减性与凸性能否推广为所有阶导数的交替符号不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Feng Qi",
+          "Bai-Ni Guo"
+        ],
+        "locator": "§3, Remark 5, p. 6 (complete monotonicity on the full interval). §1, equation (6), p. 1 (definition of Q and the digamma function).",
+        "path": "README.md",
+        "prior_credit": "Qi and Guo prove strict decrease and strict convexity on the full interval in Theorem 2. TrureTuring later refuted the signed derivative inequalities at a point in the positive half-line, which also refutes Remark 5.",
+        "revision": "12e3e9ee1c07a0ff68c6e7d08b268bc014c1d5c4",
+        "sha256": "499750329956ef58d815ecd11d53ca2a9919be86ef30e408f8623b0dd9a396bd"
+      },
+      "state": "preparing",
+      "target_digest": "e679716a81ec142108333bf0ac58c58c7eddfa03fc49ea045b280632fb192e79"
+    }
+  }
 }
