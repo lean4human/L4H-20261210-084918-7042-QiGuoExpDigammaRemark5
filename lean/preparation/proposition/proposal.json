@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $s>0$, the digamma function is $\\psi(s)=\\Gamma'(s)/\\Gamma(s)$, where $\\Gamma$ is Euler's gamma function.",
+      "id": "digamma-definition",
+      "lean_fragment": "logDeriv Real.Gamma (x + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $Q(x)=\\exp(\\psi(x+1))-x$ for $x>-1$.",
+      "id": "defect-definition",
+      "lean_fragment": "noncomputable def qiGuoExpDigammaDefect (x : ℝ) : ℝ :=\n  Real.exp (logDeriv Real.Gamma (x + 1)) - x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Qi and Guo conjectured that $Q$ is completely monotone on $(-1,\\infty)$, in the sense that $(-1)^k Q^{(k)}(x)\\ge 0$ for every integer $k\\ge 0$ and every real $x>-1$.",
+      "id": "signed-derivatives",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (x : ℝ), -1 < x →\n    0 ≤ (-1 : ℝ) ^ k * iteratedDeriv k qiGuoExpDigammaDefect x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The zeroth derivative is $Q^{(0)}=Q$.",
+      "id": "zeroth-order",
+      "lean_fragment": "iteratedDeriv k qiGuoExpDigammaDefect x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-12e3e9ee1c07a0ff68c6e7d08b268bc014c1d5c4",
+  "reading": {
+    "en": {
+      "contribution": "The target formulates the all-orders sign inequalities on the full interval (−1, ∞), including the zero-order condition. The proposed disproof restricts the signs to x > 0 and uses the pinned formal refutation.",
+      "credit": "Feng Qi and Bai-Ni Guo stated the conjecture in Remark 5 of arXiv:0902.2524v1. The public TrureTuring refutation is credited separately as a later formal result.",
+      "motivation": "Theorem 2 of the paper gives strict decrease and strict convexity of the exponential digamma defect. Remark 5 asks whether the alternating signs extend to every order throughout the same interval.",
+      "statement": "Let $Q(x)=\\exp(\\psi(x+1))-x$ for $x>-1$. Qi and Guo conjectured that $Q$ is completely monotone on $(-1,\\infty)$, in the sense that $(-1)^k Q^{(k)}(x)\\ge 0$ for every integer $k\\ge 0$ and every real $x>-1$.",
+      "title": "Complete monotonicity of the exponential digamma defect (Qi–Guo, Remark 5)"
+    },
+    "zh": {
+      "contribution": "Lean 目标形式化整个开区间上的逐阶符号不等式，包含零阶。拟提交的否证将符号条件限制到正半轴，再调用固定版本中的公开形式化否证。",
+      "credit": "戚锋与郭白妮在 arXiv:0902.2524v1 注 5 提出该猜想。后续形式化否证归功于 TrureTuring。",
+      "motivation": "论文定理 2 证明双伽马函数指数差严格递减且严格凸。注 5 询问在同一区间上，各阶导数是否都满足交替符号条件。",
+      "statement": "对 $x>-1$，令 $Q(x)=\\exp(\\psi(x+1))-x$。戚锋与郭白妮猜想，$Q$ 在 $(-1,\\infty)$ 上完全单调，即对每个非负整数 $k$ 和每个实数 $x>-1$，都有 $(-1)^k Q^{(k)}(x)\\ge 0$。",
+      "title": "Qi–Guo 双伽马函数指数差的完全单调性猜想（注 5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-084918-7042-QiGuoExpDigammaRemark5",
+  "review_scope": {
+    "boundary_cases": "The point x = −1 is excluded, x = 0 is included and the orders start at k = 0. The order-zero derivative is Q itself.",
+    "correspondence": {
+      "conclusion": "For every such x and k, the k-th derivative of Q at x multiplied by the real power (−1)^k is nonnegative. The order-zero inequality is Q(x) ≥ 0.",
+      "correspondence": "The guard and types make the source interval and quantifiers explicit. The two expressions for Q agree at every admissible x. iteratedDeriv and the real sign power implement the displayed inequality in the frozen manuscript.",
+      "definitions": "Equation (1) and the following sentence define Gamma and its logarithmic derivative. Equation (6) gives Q as exp of that digamma value at x + 1, with x then subtracted. Lean uses Real.Gamma, logDeriv and Real.exp.",
+      "hypotheses": "Every real x satisfying −1 < x is admitted. Each order is any natural number, including zero. The shift x + 1 supplies the positive digamma argument.",
+      "reviewer": "site-review-QkSlMyoB_62tcp8pnFV7Wkt6tRM9TmwdQ-lEy5P2Ri0",
+      "scope": "The freeze registers the positive assertion in Remark 5 as an open-question from the original v1 paper. Theorem 2 is a partial result on decrease and convexity, and the later TrureTuring refutation receives separate credit.",
+      "source_statement": "Feng Qi and Bai-Ni Guo, arXiv:0902.2524v1, §3 Remark 5, page 6, ask whether Q from §1 equation (6) is completely monotone on (−1, ∞), explicitly requiring all signed derivatives to be nonnegative."
+    },
+    "dependencies": "The frozen target imports Mathlib’s iterated derivative and digamma modules, using the logarithmic derivative of Euler’s Gamma function. The conjecture is expressed as a positive proposition. The solution file imports the later upstream refutation.",
+    "domains": "The point x is real and lies in (−1, ∞). Its shifted real argument for Gamma is positive. The derivative order ranges over all natural numbers.",
+    "nonvacuity": "The guard holds at x = −1/2, x = 0 and x = 1, and each of these points must satisfy the inequality for every natural order if the conjecture holds.",
+    "preparer": "site-publication-12e3e9ee1c07a0ff68c6e7d08b268bc014c1d5c4",
+    "reviewer": "site-review-QkSlMyoB_62tcp8pnFV7Wkt6tRM9TmwdQ-lEy5P2Ri0",
+    "source_sha256": "499750329956ef58d815ecd11d53ca2a9919be86ef30e408f8623b0dd9a396bd",
+    "target_digest": "e679716a81ec142108333bf0ac58c58c7eddfa03fc49ea045b280632fb192e79"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Feng Qi",
+      "Bai-Ni Guo"
+    ],
+    "locator": "§3, Remark 5, p. 6 (complete monotonicity on the full interval). §1, equation (6), p. 1 (definition of Q and the digamma function).",
+    "path": "README.md",
+    "prior_credit": "Qi and Guo prove strict decrease and strict convexity on the full interval in Theorem 2. TrureTuring later refuted the signed derivative inequalities at a point in the positive half-line, which also refutes Remark 5.",
+    "revision": "12e3e9ee1c07a0ff68c6e7d08b268bc014c1d5c4",
+    "sha256": "499750329956ef58d815ecd11d53ca2a9919be86ef30e408f8623b0dd9a396bd"
+  },
+  "source_digest": "499750329956ef58d815ecd11d53ca2a9919be86ef30e408f8623b0dd9a396bd",
+  "sources": {
+    "README.md": {
+      "sha256": "499750329956ef58d815ecd11d53ca2a9919be86ef30e408f8623b0dd9a396bd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Digamma\n\nnoncomputable def qiGuoExpDigammaDefect (x : ℝ) : ℝ :=\n  Real.exp (logDeriv Real.Gamma (x + 1)) - x\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (x : ℝ), -1 < x →\n    0 ≤ (-1 : ℝ) ^ k * iteratedDeriv k qiGuoExpDigammaDefect x\n",
+    "state": "preparing",
+    "target_digest": "e679716a81ec142108333bf0ac58c58c7eddfa03fc49ea045b280632fb192e79"
+  },
+  "target_id": "proposition"
+}
