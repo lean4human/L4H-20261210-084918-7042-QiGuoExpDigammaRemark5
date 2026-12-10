@@ -24,6 +24,30 @@
           "value": "该猜想问，在整个 $(-1,\\infty)$ 上，已知的递减性与凸性能否推广为所有阶导数的交替符号不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The point x = −1 is excluded, x = 0 is included and the orders start at k = 0. The order-zero derivative is Q itself.",
+        "correspondence": {
+          "conclusion": "For every such x and k, the k-th derivative of Q at x multiplied by the real power (−1)^k is nonnegative. The order-zero inequality is Q(x) ≥ 0.",
+          "correspondence": "The guard and types make the source interval and quantifiers explicit. The two expressions for Q agree at every admissible x. iteratedDeriv and the real sign power implement the displayed inequality in the frozen manuscript.",
+          "definitions": "Equation (1) and the following sentence define Gamma and its logarithmic derivative. Equation (6) gives Q as exp of that digamma value at x + 1, with x then subtracted. Lean uses Real.Gamma, logDeriv and Real.exp.",
+          "hypotheses": "Every real x satisfying −1 < x is admitted. Each order is any natural number, including zero. The shift x + 1 supplies the positive digamma argument.",
+          "reviewer": "site-review-QkSlMyoB_62tcp8pnFV7Wkt6tRM9TmwdQ-lEy5P2Ri0",
+          "scope": "The freeze registers the positive assertion in Remark 5 as an open-question from the original v1 paper. Theorem 2 is a partial result on decrease and convexity, and the later TrureTuring refutation receives separate credit.",
+          "source_statement": "Feng Qi and Bai-Ni Guo, arXiv:0902.2524v1, §3 Remark 5, page 6, ask whether Q from §1 equation (6) is completely monotone on (−1, ∞), explicitly requiring all signed derivatives to be nonnegative."
+        },
+        "dependencies": "The frozen target imports Mathlib’s iterated derivative and digamma modules, using the logarithmic derivative of Euler’s Gamma function. The conjecture is expressed as a positive proposition. The solution file imports the later upstream refutation.",
+        "domains": "The point x is real and lies in (−1, ∞). Its shifted real argument for Gamma is positive. The derivative order ranges over all natural numbers.",
+        "evidence": {
+          "audit_sha256": "89c2a46f03f4bbb957dfdc905de38c64b49b9583fb7035f6f61b6108e5c5b7c1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "72baa82a966060ac6ed6af2624e784c6439358145fc32806c8725118b5e1cf2c"
+        },
+        "nonvacuity": "The guard holds at x = −1/2, x = 0 and x = 1, and each of these points must satisfy the inequality for every natural order if the conjecture holds.",
+        "preparer": "site-publication-12e3e9ee1c07a0ff68c6e7d08b268bc014c1d5c4",
+        "reviewer": "site-review-QkSlMyoB_62tcp8pnFV7Wkt6tRM9TmwdQ-lEy5P2Ri0",
+        "source_sha256": "499750329956ef58d815ecd11d53ca2a9919be86ef30e408f8623b0dd9a396bd",
+        "target_digest": "e679716a81ec142108333bf0ac58c58c7eddfa03fc49ea045b280632fb192e79"
+      },
       "source": {
         "authors": [
           "Feng Qi",
@@ -35,7 +59,7 @@
         "revision": "12e3e9ee1c07a0ff68c6e7d08b268bc014c1d5c4",
         "sha256": "499750329956ef58d815ecd11d53ca2a9919be86ef30e408f8623b0dd9a396bd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e679716a81ec142108333bf0ac58c58c7eddfa03fc49ea045b280632fb192e79"
     }
   }
