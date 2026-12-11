@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The forbidden endpoint s = 0 corresponds to x = −1. At the included point x = 0 the gamma argument is 1.",
+      "clause": "digamma-definition",
+      "conclusion": "The expression logDeriv Real.Gamma (x + 1) is the digamma value at x + 1 used inside the exponential in equation (6).",
+      "definitions": "Real.Gamma is Euler’s gamma function. Its logarithmic derivative at a positive argument s is Gamma′(s) divided by Gamma(s), as in the manuscript.",
+      "dependencies": "The Gamma and logarithmic derivative are from Mathlib. The source definition is the sentence following equation (1) on page 1.",
+      "hypotheses": "The source requires s > 0. The Lean guard −1 < x implies x + 1 > 0, and positivity of Gamma there makes the quotient well defined.",
+      "nonvacuity": "Every s > 0 arises from x = s − 1 in the source interval. For example x = 0 supplies a positive argument s = 1.",
+      "quantifiers": "The paper defines the digamma function for every positive real argument. The target evaluates it at x + 1 for each real x admitted by the sign condition.",
+      "scope_and_credit": "The definition comes from Feng Qi and Bai-Ni Guo’s arXiv:0902.2524v1. It supplies the function used by their Remark 5 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sign condition includes x = 0 and every real x strictly between −1 and 0. Its strict guard excludes x = −1.",
+      "clause": "defect-definition",
+      "conclusion": "The function qiGuoExpDigammaDefect uses the expression Q(x) = exp(ψ(x + 1)) − x that the remark refers back to in equation (6).",
+      "definitions": "Real.exp is applied to the logarithmic derivative of Gamma at x + 1. The final subtraction is by x, exactly as in equation (6).",
+      "dependencies": "The formula uses Mathlib’s real exponential and logDeriv Real.Gamma. The full interval comes from the express domain in Remark 5.",
+      "hypotheses": "The target uses −1 < x as the sign condition’s only pointwise hypothesis. This puts x + 1 in the positive real domain of the digamma function.",
+      "nonvacuity": "The admissible interval contains, for example, x = −1/2, x = 0 and x = 1. At each of these points the shifted gamma argument is positive.",
+      "quantifiers": "The Lean function takes a real x and returns a real value. The universal sign obligation applies to each x in the interval given by Remark 5.",
+      "scope_and_credit": "Equation (6) introduces Q and Remark 5 applies the expression throughout the full interval. These two coordinates are in the Qi–Guo v1 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order k = 0 is included. The condition applies at x = 0 and on the negative segment above −1. The endpoint −1 is excluded.",
+      "clause": "signed-derivatives",
+      "conclusion": "Lean writes 0 ≤ the signed derivative product. This is exactly the source assertion that the product is greater than or equal to zero.",
+      "definitions": "The real power of −1 provides the sign, and iteratedDeriv k applied to qiGuoExpDigammaDefect gives the k-th derivative of Q at the indicated point.",
+      "dependencies": "The written target uses Mathlib’s iteratedDeriv and the explicit formula for Q. The Gamma function is positive and analytic at the shifted arguments on the interval.",
+      "hypotheses": "The strict domain guard is −1 < x. The type ℕ supplies the lower bound k ≥ 0 directly. The digamma expression is smooth on the open source interval.",
+      "nonvacuity": "At x = 0 the domain guard is true for every natural order, so the universally quantified implication imposes a signed inequality at each order there.",
+      "quantifiers": "For every order k among the natural numbers and every real x with −1 < x, the target asserts the signed inequality. The two universal quantifiers match the paper.",
+      "scope_and_credit": "The full-domain all-orders signs are the conjecture in Qi–Guo Remark 5. Their Theorem 2 proves strict decrease and strict convexity. TrureTuring supplies the later formal refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is the least admitted order. The point x = 0 is admitted, with digamma argument equal to 1.",
+      "clause": "zeroth-order",
+      "conclusion": "At k = 0 the sign factor is 1 and the conclusion is 0 ≤ Q(x), accounting for the convention in the frozen manuscript.",
+      "definitions": "Mathlib’s order-zero iterated derivative is the underlying function, which is Q for the function provided as the argument here.",
+      "dependencies": "The order-zero convention follows from the Mathlib definition of iteratedDeriv and the zeroth power of the real constant −1.",
+      "hypotheses": "The term with k = 0 has the same condition −1 < x as every order. There is no extra hypothesis on Q or on the parity of k.",
+      "nonvacuity": "Taking k = 0 and x = 0 activates the guard and gives the concrete inequality for Q(0), so the zero-order requirement has content.",
+      "quantifiers": "The universal quantifier ranges over all natural numbers, including zero, at each real x satisfying the same strict domain guard.",
+      "scope_and_credit": "The manuscript spells out the order-zero convention for the k ≥ 0 range already stated in Qi–Guo Remark 5.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "72baa82a966060ac6ed6af2624e784c6439358145fc32806c8725118b5e1cf2c",
+  "repository": "lean4human/L4H-20261210-084918-7042-QiGuoExpDigammaRemark5",
+  "reviewer_operation": "site-review-QkSlMyoB_62tcp8pnFV7Wkt6tRM9TmwdQ-lEy5P2Ri0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the formula and digamma definition on page 1 with the entire conjecture in Remark 5 on page 6 and with the frozen English manuscript and Lean target. The manuscript includes the same Q, the full strict real interval, every natural derivative order including zero, and the same non-strict signed inequality. The Lean statement contains these obligations, and the pointwise guard guarantees a positive argument for Gamma. Theorem 2 and the later formal refutation are credited at their respective scopes.",
+  "source_digest": "499750329956ef58d815ecd11d53ca2a9919be86ef30e408f8623b0dd9a396bd",
+  "target_id": "proposition"
+}
